@@ -12,11 +12,11 @@ import {
   Pill, Syringe, Baby, Bone, ExternalLink, Route, X,
 } from "lucide-react";
 
-// â”€â”€â”€ Shared font style â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Shared font style ────────────────────────────────────────────────────────
 const FONT = "'Plus Jakarta Sans', sans-serif";
 const MONO = "'DM Mono', monospace";
 
-// â”€â”€â”€ Facility Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Facility Data ────────────────────────────────────────────────────────────
 type Facility = {
   id: number; name: string; type: string; bor: number;
   sisaKapasitas: number; totalBed: number;
@@ -37,7 +37,7 @@ const facilities: Facility[] = [
   { id: 10, name: "Puskesmas Baru Tengah", type: "Puskesmas", bor: 41, sisaKapasitas: 28, totalBed: 70, antrean: "Aktif", silo: "Parsial", kecamatan: "Balikpapan Barat" },
 ];
 
-// â”€â”€â”€ Doctor Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Doctor Data ──────────────────────────────────────────────────────────────
 type Doctor = {
   id: number; name: string; spec: string; facility: string;
   availability: "Tersedia" | "Sedang Praktik" | "Cuti";
@@ -46,21 +46,21 @@ type Doctor = {
 };
 
 const doctors: Doctor[] = [
-  { id: 1, name: "dr. Andi Wijaya, Sp.PD", spec: "Penyakit Dalam", facility: "RSUD dr. Kanujoso Djatiwibowo", availability: "Tersedia", telemedicine: true, days: "Senâ€“Jum", schedule: "08:00â€“13:00", patients: 12, rating: 4.9, initials: "AW", color: "#1A56DB" },
-  { id: 2, name: "dr. Sari Kusuma, Sp.A", spec: "Anak", facility: "RS Hermina Balikpapan", availability: "Sedang Praktik", telemedicine: true, days: "Senâ€“Sab", schedule: "09:00â€“14:00", patients: 8, rating: 4.8, initials: "SK", color: "#059669" },
-  { id: 3, name: "dr. Budi Santoso, Sp.OG", spec: "Kandungan", facility: "RSUD Beriman Balikpapan", availability: "Tersedia", telemedicine: false, days: "Selâ€“Sab", schedule: "10:00â€“15:00", patients: 5, rating: 4.7, initials: "BS", color: "#7C3AED" },
-  { id: 4, name: "dr. Lina Marlena, Sp.JP", spec: "Jantung & Pembuluh Darah", facility: "RS Pertamina Balikpapan", availability: "Cuti", telemedicine: true, days: "Senâ€“Rab", schedule: "08:00â€“12:00", patients: 0, rating: 4.9, initials: "LM", color: "#DC2626" },
-  { id: 5, name: "dr. Reza Firmansyah", spec: "Umum", facility: "Puskesmas Karang Joang", availability: "Sedang Praktik", telemedicine: true, days: "Senâ€“Jum", schedule: "07:30â€“12:00", patients: 18, rating: 4.6, initials: "RF", color: "#D97706" },
-  { id: 6, name: "dr. Dewi Rahayu, Sp.Rad", spec: "Radiologi", facility: "RS Awal Bros Balikpapan", availability: "Tersedia", telemedicine: false, days: "Senâ€“Jum", schedule: "08:00â€“16:00", patients: 3, rating: 4.7, initials: "DR", color: "#0891B2" },
-  { id: 7, name: "dr. Hendra Kurnia, Sp.B", spec: "Bedah Umum", facility: "RSUD dr. Kanujoso Djatiwibowo", availability: "Sedang Praktik", telemedicine: false, days: "Selâ€“Sab", schedule: "07:00â€“12:00", patients: 6, rating: 4.8, initials: "HK", color: "#4F46E5" },
-  { id: 8, name: "dr. Maya Indah, Sp.GK", spec: "Gizi Klinik", facility: "Puskesmas Gunung Sari Ilir", availability: "Tersedia", telemedicine: true, days: "Senâ€“Rab", schedule: "09:00â€“14:00", patients: 4, rating: 4.5, initials: "MI", color: "#059669" },
-  { id: 9, name: "dr. Fajar Nugroho, Sp.M", spec: "Mata", facility: "RS Hermina Balikpapan", availability: "Tersedia", telemedicine: true, days: "Rabâ€“Sab", schedule: "10:00â€“15:00", patients: 7, rating: 4.6, initials: "FN", color: "#0284C7" },
-  { id: 10, name: "dr. Nita Permata, Sp.THT", spec: "THT", facility: "RSUD Beriman Balikpapan", availability: "Cuti", telemedicine: false, days: "Senâ€“Jum", schedule: "08:00â€“13:00", patients: 0, rating: 4.7, initials: "NP", color: "#BE185D" },
-  { id: 11, name: "dr. Gunawan Saputra", spec: "Umum", facility: "Puskesmas Manggar", availability: "Sedang Praktik", telemedicine: true, days: "Senâ€“Sab", schedule: "07:00â€“12:00", patients: 21, rating: 4.4, initials: "GS", color: "#065F46" },
-  { id: 12, name: "dr. Ratna Dewi, Sp.KK", spec: "Kulit & Kelamin", facility: "RS Restu Ibu", availability: "Tersedia", telemedicine: true, days: "Selâ€“Jum", schedule: "11:00â€“16:00", patients: 9, rating: 4.8, initials: "RD", color: "#9333EA" },
+  { id: 1, name: "dr. Andi Wijaya, Sp.PD", spec: "Penyakit Dalam", facility: "RSUD dr. Kanujoso Djatiwibowo", availability: "Tersedia", telemedicine: true, days: "Sen–Jum", schedule: "08:00–13:00", patients: 12, rating: 4.9, initials: "AW", color: "#1A56DB" },
+  { id: 2, name: "dr. Sari Kusuma, Sp.A", spec: "Anak", facility: "RS Hermina Balikpapan", availability: "Sedang Praktik", telemedicine: true, days: "Sen–Sab", schedule: "09:00–14:00", patients: 8, rating: 4.8, initials: "SK", color: "#059669" },
+  { id: 3, name: "dr. Budi Santoso, Sp.OG", spec: "Kandungan", facility: "RSUD Beriman Balikpapan", availability: "Tersedia", telemedicine: false, days: "Sel–Sab", schedule: "10:00–15:00", patients: 5, rating: 4.7, initials: "BS", color: "#7C3AED" },
+  { id: 4, name: "dr. Lina Marlena, Sp.JP", spec: "Jantung & Pembuluh Darah", facility: "RS Pertamina Balikpapan", availability: "Cuti", telemedicine: true, days: "Sen–Rab", schedule: "08:00–12:00", patients: 0, rating: 4.9, initials: "LM", color: "#DC2626" },
+  { id: 5, name: "dr. Reza Firmansyah", spec: "Umum", facility: "Puskesmas Karang Joang", availability: "Sedang Praktik", telemedicine: true, days: "Sen–Jum", schedule: "07:30–12:00", patients: 18, rating: 4.6, initials: "RF", color: "#D97706" },
+  { id: 6, name: "dr. Dewi Rahayu, Sp.Rad", spec: "Radiologi", facility: "RS Awal Bros Balikpapan", availability: "Tersedia", telemedicine: false, days: "Sen–Jum", schedule: "08:00–16:00", patients: 3, rating: 4.7, initials: "DR", color: "#0891B2" },
+  { id: 7, name: "dr. Hendra Kurnia, Sp.B", spec: "Bedah Umum", facility: "RSUD dr. Kanujoso Djatiwibowo", availability: "Sedang Praktik", telemedicine: false, days: "Sel–Sab", schedule: "07:00–12:00", patients: 6, rating: 4.8, initials: "HK", color: "#4F46E5" },
+  { id: 8, name: "dr. Maya Indah, Sp.GK", spec: "Gizi Klinik", facility: "Puskesmas Gunung Sari Ilir", availability: "Tersedia", telemedicine: true, days: "Sen–Rab", schedule: "09:00–14:00", patients: 4, rating: 4.5, initials: "MI", color: "#059669" },
+  { id: 9, name: "dr. Fajar Nugroho, Sp.M", spec: "Mata", facility: "RS Hermina Balikpapan", availability: "Tersedia", telemedicine: true, days: "Rab–Sab", schedule: "10:00–15:00", patients: 7, rating: 4.6, initials: "FN", color: "#0284C7" },
+  { id: 10, name: "dr. Nita Permata, Sp.THT", spec: "THT", facility: "RSUD Beriman Balikpapan", availability: "Cuti", telemedicine: false, days: "Sen–Jum", schedule: "08:00–13:00", patients: 0, rating: 4.7, initials: "NP", color: "#BE185D" },
+  { id: 11, name: "dr. Gunawan Saputra", spec: "Umum", facility: "Puskesmas Manggar", availability: "Sedang Praktik", telemedicine: true, days: "Sen–Sab", schedule: "07:00–12:00", patients: 21, rating: 4.4, initials: "GS", color: "#065F46" },
+  { id: 12, name: "dr. Ratna Dewi, Sp.KK", spec: "Kulit & Kelamin", facility: "RS Restu Ibu", availability: "Tersedia", telemedicine: true, days: "Sel–Jum", schedule: "11:00–16:00", patients: 9, rating: 4.8, initials: "RD", color: "#9333EA" },
 ];
 
-// â”€â”€â”€ Service Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Service Data ─────────────────────────────────────────────────────────────
 type MedService = {
   id: number; name: string; icon: React.ElementType; category: string;
   facilities: string[]; queue: number; waitMinutes: number;
@@ -72,9 +72,9 @@ const medServices: MedService[] = [
   { id: 2, name: "Poliklinik Anak", icon: Baby, category: "Rawat Jalan", facilities: ["RS Hermina Balikpapan", "RSUD Beriman Balikpapan", "Puskesmas Karang Joang"], queue: 12, waitMinutes: 30, integrated: "Terintegrasi", avgCost: "Gratis (BPJS)" },
   { id: 3, name: "Poliklinik Kandungan", icon: Baby, category: "Rawat Jalan", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RSUD Beriman Balikpapan", "RS Hermina Balikpapan"], queue: 8, waitMinutes: 20, integrated: "Terintegrasi", avgCost: "Gratis (BPJS)" },
   { id: 4, name: "Instalasi Gawat Darurat (IGD)", icon: AlertTriangle, category: "Darurat", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Pertamina Balikpapan", "RS Hermina Balikpapan", "RS Awal Bros Balikpapan", "RSUD Beriman Balikpapan"], queue: 6, waitMinutes: 0, integrated: "Terintegrasi", avgCost: "Berdasarkan tindakan" },
-  { id: 5, name: "Rawat Inap (Umum)", icon: Bed, category: "Rawat Inap", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Pertamina Balikpapan", "RS Hermina Balikpapan", "RS Awal Bros Balikpapan"], queue: 3, waitMinutes: 0, integrated: "Parsial", avgCost: "Kelas Iâ€“III" },
+  { id: 5, name: "Rawat Inap (Umum)", icon: Bed, category: "Rawat Inap", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Pertamina Balikpapan", "RS Hermina Balikpapan", "RS Awal Bros Balikpapan"], queue: 3, waitMinutes: 0, integrated: "Parsial", avgCost: "Kelas I–III" },
   { id: 6, name: "Laboratorium Klinik", icon: Microscope, category: "Penunjang", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Pertamina Balikpapan", "Puskesmas Karang Joang", "Puskesmas Gunung Sari Ilir"], queue: 31, waitMinutes: 60, integrated: "Terintegrasi", avgCost: "Gratis (BPJS)" },
-  { id: 7, name: "Radiologi & Imaging", icon: Bone, category: "Penunjang", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Awal Bros Balikpapan", "RS Pertamina Balikpapan"], queue: 9, waitMinutes: 40, integrated: "Parsial", avgCost: "Rp 150.000â€“500.000" },
+  { id: 7, name: "Radiologi & Imaging", icon: Bone, category: "Penunjang", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Awal Bros Balikpapan", "RS Pertamina Balikpapan"], queue: 9, waitMinutes: 40, integrated: "Parsial", avgCost: "Rp 150.000–500.000" },
   { id: 8, name: "Poliklinik Gigi & Mulut", icon: Stethoscope, category: "Rawat Jalan", facilities: ["Puskesmas Gunung Sari Ilir", "Puskesmas Baru Tengah", "RS Hermina Balikpapan"], queue: 15, waitMinutes: 35, integrated: "Belum", avgCost: "Gratis (BPJS)" },
   { id: 9, name: "Farmasi & Apotek", icon: Pill, category: "Penunjang", facilities: ["Semua RSUD & RS Swasta", "Semua Puskesmas"], queue: 42, waitMinutes: 15, integrated: "Terintegrasi", avgCost: "Gratis (BPJS)" },
   { id: 10, name: "Poliklinik Jantung", icon: HeartPulse, category: "Rawat Jalan", facilities: ["RSUD dr. Kanujoso Djatiwibowo", "RS Pertamina Balikpapan"], queue: 5, waitMinutes: 25, integrated: "Parsial", avgCost: "Gratis (BPJS)" },
@@ -82,7 +82,7 @@ const medServices: MedService[] = [
   { id: 12, name: "Konsultasi Gizi", icon: HeartPulse, category: "Preventif", facilities: ["Puskesmas Gunung Sari Ilir", "RSUD Beriman Balikpapan"], queue: 4, waitMinutes: 15, integrated: "Belum", avgCost: "Gratis (BPJS)" },
 ];
 
-// â”€â”€â”€ Map pin data (SVG coordinates within 560Ã—360 canvas) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Map pin data (SVG coordinates within 560×360 canvas) ─────────────────────
 type MapPin = { id: number; name: string; type: string; bor: number; sisa: number; lat: number; lng: number; kecamatan: string };
 type FacilityPlace = {
   address: string;
@@ -244,16 +244,7 @@ function getVisibleMapTiles(view: MapView) {
   return tiles;
 }
 
-// â”€â”€â”€ Dashboard chart data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-const borChartData = [
-  { name: "RS Hermina", sisa: 42, terisi: 108 },
-  { name: "RS Pertamina", sisa: 61, terisi: 114 },
-  { name: "RSUD Kanujoso", sisa: 18, terisi: 131 },
-  { name: "RS Awal Bros", sisa: 33, terisi: 117 },
-  { name: "RSUD Beriman", sisa: 46, terisi: 104 },
-];
-const queuePieData = [{ name: "Online", value: 68 }, { name: "In-Person", value: 32 }];
-const siloPieData = [{ name: "Terintegrasi", value: 35 }, { name: "Parsial", value: 40 }, { name: "Silo", value: 25 }];
+// ─── Dashboard chart data (Sparklines & Filter options) ───────────────────────
 const sparkActive = [980, 1050, 1020, 1100, 1080, 1150, 1200, 1180, 1247].map((v) => ({ v }));
 const sparkInteg = [38, 42, 48, 52, 55, 58, 59, 60, 60].map((v) => ({ v }));
 const sparkBOR = [62, 65, 68, 71, 69, 72, 70, 73, 71].map((v) => ({ v }));
@@ -263,7 +254,7 @@ const FASKES_OPTS = ["Semua Fasilitas", "RSUD dr. Kanujoso Djatiwibowo", "RS Her
 const LAYANAN_OPTS = ["Semua Tipe", "RSUD", "RS Swasta", "RS Khusus", "Puskesmas"];
 const ITEMS_PER_PAGE = 5;
 
-// â”€â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Helpers ──────────────────────────────────────────────────────────────────
 function getBORStatus(bor: number) {
   if (bor >= 85) return { label: "Kritis", bg: "bg-red-100", text: "text-red-700", dot: "#DC2626" };
   if (bor >= 70) return { label: "Peringatan", bg: "bg-amber-100", text: "text-amber-700", dot: "#D97706" };
@@ -290,7 +281,7 @@ function getIntStyle(s: string) {
   return { bg: "bg-red-100", text: "text-red-700", icon: XCircle };
 }
 
-// â”€â”€â”€ Shared UI Atoms â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Shared UI Atoms ──────────────────────────────────────────────────────────
 function Badge({ label, bg, text, dot }: { label: string; bg: string; text: string; dot?: string }) {
   return (
     <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${bg} ${text}`} style={{ fontFamily: FONT }}>
@@ -337,7 +328,7 @@ function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
   );
 }
 
-// â”€â”€â”€ Dashboard Charts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Dashboard Charts ─────────────────────────────────────────────────────────
 const CustomBarTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
@@ -411,7 +402,7 @@ function KPICard({ title, value, subtitle, trend, trendUp, sparkData, accentColo
   );
 }
 
-// â”€â”€â”€ PAGE: Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── PAGE: Dashboard ──────────────────────────────────────────────────────────
 function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
   const [kecamatan, setKecamatan] = useState("Semua Kecamatan");
   const [faskesFilter, setFaskesFilter] = useState("Semua Fasilitas");
@@ -429,9 +420,48 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
   const paginated = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+  // --- INDIKATOR 1: Agregasi Rasio Kapasitas Bed (BOR) ---
   const totalBeds = facilities.reduce((s, f) => s + f.totalBed, 0);
   const totalOccupied = facilities.reduce((s, f) => s + (f.totalBed - f.sisaKapasitas), 0);
   const totalSisa = totalBeds - totalOccupied;
+  const overallBorPercent = Math.round((totalOccupied / totalBeds) * 100);
+
+  // Data dinamis untuk Bar Chart (Top 5 Faskes berdasarkan kapasitas terbesar)
+  const dynamicBorChartData = [...facilities]
+    .sort((a, b) => b.totalBed - a.totalBed)
+    .slice(0, 5)
+    .map(f => ({
+      name: f.name.replace("Balikpapan", "").replace("RSUD dr. Kanujoso Djatiwibowo", "RSUD Kanujoso").trim(),
+      sisa: f.sisaKapasitas,
+      terisi: f.totalBed - f.sisaKapasitas
+    }));
+
+  // --- INDIKATOR 2: Persentase Integrasi SATUSEHAT ---
+  const totalFacilities = facilities.length;
+  const integratedCount = facilities.filter(f => f.silo === "Terintegrasi").length;
+  const integratedPercent = Math.round((integratedCount / totalFacilities) * 100);
+
+  // Data dinamis untuk Pie Chart Silo Data
+  const siloParsialCount = facilities.filter(f => f.silo === "Parsial").length;
+  const siloBelumCount = facilities.filter(f => f.silo === "Silo").length;
+  const dynamicSiloPieData = [
+    { name: "Terintegrasi", value: integratedPercent },
+    { name: "Parsial", value: Math.round((siloParsialCount / totalFacilities) * 100) },
+    { name: "Silo", value: Math.round((siloBelumCount / totalFacilities) * 100) }
+  ];
+
+  // --- INDIKATOR 3: Akses Layanan Antrean Online ---
+  const onlineCount = facilities.filter(f => f.antrean === "Aktif").length;
+  const inPersonCount = facilities.filter(f => f.antrean === "Non-Aktif").length;
+  const onlinePercent = Math.round((onlineCount / totalFacilities) * 100);
+  const inPersonPercent = 100 - onlinePercent;
+
+  // Data dinamis untuk Pie Chart Status Antrean
+  const dynamicQueuePieData = [
+    { name: "Online", value: onlinePercent },
+    { name: "In-Person", value: inPersonPercent }
+  ];
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
@@ -456,8 +486,8 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
 
       <div className="grid grid-cols-3 gap-4">
         <KPICard title="Total Pasien Aktif" value="1,247" subtitle="Di seluruh fasilitas kesehatan" trend="+8.2%" trendUp={true} sparkData={sparkActive} accentColor="#1A56DB" icon={Activity} />
-        <KPICard title="Integrasi SATUSEHAT" value="60%" subtitle="6 dari 10 faskes terintegrasi penuh" trend="+5%" trendUp={true} sparkData={sparkInteg} accentColor="#059669" icon={ShieldCheck} />
-        <KPICard title="Kapasitas Bed (BOR)" value={`${totalSisa}`} subtitle={`${totalOccupied} terisi dari ${totalBeds} total tempat tidur`} trend="-3.1%" trendUp={false} sparkData={sparkBOR} accentColor="#D97706" icon={Bed} />
+        <KPICard title="Integrasi SATUSEHAT" value={`${integratedPercent}%`} subtitle={`${integratedCount} dari ${totalFacilities} faskes terintegrasi penuh`} trend="+5%" trendUp={true} sparkData={sparkInteg} accentColor="#059669" icon={ShieldCheck} />
+        <KPICard title="Kapasitas Bed (BOR)" value={`${overallBorPercent}%`} subtitle={`${totalOccupied} terisi dari ${totalBeds} total tempat tidur`} trend="-3.1%" trendUp={false} sparkData={sparkBOR} accentColor="#D97706" icon={Bed} />
       </div>
 
       <div className="grid grid-cols-5 gap-4">
@@ -465,7 +495,7 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold text-foreground" style={{ fontFamily: FONT }}>Sisa Kapasitas Bed per Faskes</h3>
-              <p className="text-xs text-muted-foreground mt-0.5" style={{ fontFamily: FONT }}>Top 5 rumah sakit â€” kapasitas terisi vs tersedia</p>
+              <p className="text-xs text-muted-foreground mt-0.5" style={{ fontFamily: FONT }}>Top 5 rumah sakit — kapasitas terisi vs tersedia</p>
             </div>
             <div className="flex items-center gap-3 text-xs text-muted-foreground" style={{ fontFamily: FONT }}>
               <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-blue-500 inline-block" />Terisi</span>
@@ -473,7 +503,7 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
             </div>
           </div>
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={borChartData} barSize={18} barGap={4}>
+            <BarChart data={dynamicBorChartData} barSize={18} barGap={4}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.06)" vertical={false} />
               <XAxis dataKey="name" tick={{ fontSize: 11, fontFamily: FONT, fill: "#64748B" }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fontFamily: MONO, fill: "#64748B" }} axisLine={false} tickLine={false} width={30} />
@@ -486,9 +516,9 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
         <div className="col-span-2 bg-card rounded-xl border border-border shadow-sm p-5 flex flex-col gap-5">
           <h3 className="text-sm font-semibold text-foreground" style={{ fontFamily: FONT }}>Komposisi Status</h3>
           <div className="flex items-start justify-around gap-4 flex-1">
-            <DonutChart data={queuePieData} colors={["#1A56DB", "#93C5FD"]} title="Status Antrean" centerLabel="68%" />
+            <DonutChart data={dynamicQueuePieData} colors={["#1A56DB", "#93C5FD"]} title="Status Antrean" centerLabel={`${onlinePercent}%`} />
             <div className="w-px bg-border self-stretch" />
-            <DonutChart data={siloPieData} colors={["#059669", "#D97706", "#DC2626"]} title="Silo Data" centerLabel="35%" />
+            <DonutChart data={dynamicSiloPieData} colors={["#059669", "#D97706", "#DC2626"]} title="Silo Data" centerLabel={`${integratedPercent}%`} />
           </div>
         </div>
       </div>
@@ -565,7 +595,7 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
           </table>
         </div>
         <div className="flex items-center justify-between px-5 py-3 border-t border-border">
-          <span className="text-xs text-muted-foreground" style={{ fontFamily: FONT }}>Menampilkan {Math.min((currentPage - 1) * ITEMS_PER_PAGE + 1, filtered.length)}â€“{Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)} dari {filtered.length} fasilitas</span>
+          <span className="text-xs text-muted-foreground" style={{ fontFamily: FONT }}>Menampilkan {Math.min((currentPage - 1) * ITEMS_PER_PAGE + 1, filtered.length)}–{Math.min(currentPage * ITEMS_PER_PAGE, filtered.length)} dari {filtered.length} fasilitas</span>
           <div className="flex items-center gap-1">
             <button onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="w-7 h-7 rounded-md flex items-center justify-center text-muted-foreground hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"><ChevronLeft size={14} /></button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
@@ -579,7 +609,7 @@ function DashboardPage({ activeView }: { activeView: "citizen" | "gov" }) {
   );
 }
 
-// â”€â”€â”€ PAGE: Dokter â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── PAGE: Dokter ─────────────────────────────────────────────────────────────
 const SPECS = ["Semua Spesialisasi", "Umum", "Penyakit Dalam", "Anak", "Kandungan", "Jantung & Pembuluh Darah", "Bedah Umum", "Radiologi", "Gizi Klinik", "Mata", "THT", "Kulit & Kelamin"];
 const FASKES_DOC = ["Semua Faskes", ...Array.from(new Set(doctors.map((d) => d.facility)))];
 
@@ -705,7 +735,7 @@ function DoctorPage() {
   );
 }
 
-// â”€â”€â”€ PAGE: Lokasi â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── PAGE: Lokasi ─────────────────────────────────────────────────────────────
 function LocationPage() {
   const [hoveredPin, setHoveredPin] = useState<number | null>(null);
   const [selectedPin, setSelectedPin] = useState<number | null>(null);
@@ -763,14 +793,14 @@ function LocationPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Pemetaan Layanan Kesehatan Balikpapan" subtitle="Visualisasi interaktif kapasitas dan lokasi seluruh faskes â€” klik pin untuk detail, rekomendasi alternatif otomatis" />
+      <PageHeader title="Pemetaan Layanan Kesehatan Balikpapan" subtitle="Visualisasi interaktif kapasitas dan lokasi seluruh faskes — klik pin untuk detail, rekomendasi alternatif otomatis" />
 
       {/* Legend */}
       <div className="flex items-center gap-4 flex-wrap">
         {[
           { color: "#059669", label: "Kapasitas Tersedia (BOR < 70%)" },
-          { color: "#D97706", label: "Hampir Penuh (BOR 70â€“84%)" },
-          { color: "#DC2626", label: "Kritis / Penuh (BOR â‰¥ 85%)" },
+          { color: "#D97706", label: "Hampir Penuh (BOR 70–84%)" },
+          { color: "#DC2626", label: "Kritis / Penuh (BOR ≥ 85%)" },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-2 text-xs text-muted-foreground" style={{ fontFamily: FONT }}>
             <span className="w-3 h-3 rounded-full border-2 border-white shadow inline-block" style={{ backgroundColor: color }} />
@@ -778,7 +808,7 @@ function LocationPage() {
           </div>
         ))}
         <div className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground bg-card border border-border px-3 py-1.5 rounded-lg" style={{ fontFamily: FONT }}>
-          <Activity size={11} className="text-emerald-500" />Data real-time Â· 16 Jun 2026, 08:42
+          <Activity size={11} className="text-emerald-500" />Data real-time · 16 Jun 2026, 08:42
         </div>
       </div>
 
@@ -816,7 +846,7 @@ function LocationPage() {
                     </div>
                     {isRec && (
                       <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-md font-medium whitespace-nowrap shrink-0" style={{ fontFamily: FONT, fontSize: "9px" }}>
-                        âœ“ Alternatif
+                        ✓ Alternatif
                       </span>
                     )}
                   </div>
@@ -904,11 +934,11 @@ function LocationPage() {
                 <g>
                   <rect x={clampedX} y={clampedY} width={148} height={60} rx={6} fill="white" stroke="#E2E8F0" strokeWidth="1" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.12))" />
                   <text x={clampedX + 10} y={clampedY + 16} fontSize="9" fontWeight="700" fill="#0F172A" fontFamily={FONT}>{pin.name}</text>
-                  <text x={clampedX + 10} y={clampedY + 28} fontSize="8" fill="#64748B" fontFamily={FONT}>{pin.type} Â· {pin.kecamatan}</text>
+                  <text x={clampedX + 10} y={clampedY + 28} fontSize="8" fill="#64748B" fontFamily={FONT}>{pin.type} · {pin.kecamatan}</text>
                   <rect x={clampedX + 10} y={clampedY + 34} width={40} height={14} rx={7} fill={color + "20"} />
                   <text x={clampedX + 30} y={clampedY + 44} textAnchor="middle" fontSize="8" fontWeight="700" fill={color} fontFamily={MONO}>BOR {pin.bor}%</text>
                   <rect x={clampedX + 56} y={clampedY + 34} width={52} height={14} rx={7} fill="#EFF6FF" />
-                  <text x={clampedX + 82} y={clampedY + 44} textAnchor="middle" fontSize="8" fill="#1A56DB" fontFamily={FONT}>Lihat Rute â†’</text>
+                  <text x={clampedX + 82} y={clampedY + 44} textAnchor="middle" fontSize="8" fill="#1A56DB" fontFamily={FONT}>Lihat Rute →</text>
                 </g>
               );
             })()}
@@ -927,7 +957,7 @@ function LocationPage() {
               className="w-8 h-8 bg-card border border-border rounded-md text-[10px] font-bold text-foreground hover:bg-accent transition-colors shadow-sm flex items-center justify-center"
               style={{ fontFamily: MONO }}
             >
-              H
+              ⌂
             </button>
           </div>
           {selectedMapPin && selectedFacility && selectedPlace && (
@@ -995,7 +1025,7 @@ function LocationPage() {
   );
 }
 
-// â”€â”€â”€ PAGE: Layanan â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── PAGE: Layanan ────────────────────────────────────────────────────────────
 const SERVICE_CATEGORIES = ["Semua Kategori", "Rawat Jalan", "Rawat Inap", "Darurat", "Penunjang", "Preventif"];
 const INT_FILTER = ["Semua Status", "Terintegrasi", "Parsial", "Belum"];
 
@@ -1017,7 +1047,7 @@ function ServicePage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Katalog Layanan & Status Antrean Publik" subtitle="Integrasi antrean digital terpusat dari ePuskesmas / SIMRS â€” pemantauan lintas aplikasi tanpa berpindah platform" />
+      <PageHeader title="Katalog Layanan & Status Antrean Publik" subtitle="Integrasi antrean digital terpusat dari ePuskesmas / SIMRS — pemantauan lintas aplikasi tanpa berpindah platform" />
 
       {/* Stats */}
       <div className="grid grid-cols-4 gap-3">
@@ -1096,7 +1126,7 @@ function ServicePage() {
                     {sv.waitMinutes === 0 ? (
                       <span className="flex items-center gap-1.5 text-xs font-medium text-red-600" style={{ fontFamily: FONT }}>
                         <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse inline-block" />
-                        Darurat â€” Langsung Masuk
+                        Darurat — Langsung Masuk
                       </span>
                     ) : (
                       <div className="flex items-center gap-1.5">
@@ -1108,7 +1138,7 @@ function ServicePage() {
                   </td>
                   <td className="px-4 py-3.5">
                     {sv.waitMinutes === 0 ? (
-                      <span className="text-xs text-muted-foreground" style={{ fontFamily: FONT }}>â€”</span>
+                      <span className="text-xs text-muted-foreground" style={{ fontFamily: FONT }}>—</span>
                     ) : (
                       <span className="font-semibold" style={{ fontFamily: MONO, color: waitColor }}>~{sv.waitMinutes} mnt</span>
                     )}
@@ -1130,7 +1160,7 @@ function ServicePage() {
       {/* Integration summary bar */}
       <div className="bg-card rounded-xl border border-border shadow-sm p-4">
         <div className="flex items-center justify-between mb-3">
-          <div className="text-xs font-semibold text-foreground" style={{ fontFamily: FONT }}>Progres Integrasi SATUSEHAT â€” Layanan Aktif</div>
+          <div className="text-xs font-semibold text-foreground" style={{ fontFamily: FONT }}>Progres Integrasi SATUSEHAT — Layanan Aktif</div>
           <span className="text-xs text-muted-foreground" style={{ fontFamily: FONT }}>
             <span className="font-mono font-bold text-emerald-600" style={{ fontFamily: MONO }}>{integrated}</span> / {totalServices} terintegrasi penuh
           </span>
@@ -1161,7 +1191,7 @@ function ServicePage() {
   );
 }
 
-// â”€â”€â”€ Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "doctors", label: "Dokter", icon: Users },
@@ -1198,59 +1228,61 @@ function Sidebar({ active, setActive }: { active: string; setActive: (id: string
   );
 }
 
-// â”€â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-const navLinks = ["Beranda", "Profil", "Layanan Kesehatan", "Real-Time BOR", "Antrean Online", "Data Interaktif", "Peta"];
+// ─── Header ───────────────────────────────────────────────────────────────────
+const navLinks = [
+  { label: "Beranda", dropdown: false },
+  { label: "Profil", dropdown: true },
+  { label: "Program Smart City", dropdown: true },
+  { label: "SPBE", dropdown: true },
+  { label: "Real-Time BOR", dropdown: false, active: true },
+  { label: "Data Inovasi", dropdown: false },
+  { label: "Dokumen", dropdown: false },
+  { label: "Galeri", dropdown: false },
+  { label: "Peta", dropdown: true },
+];
 
-function Header({ activeView, setActiveView }: { activeView: "citizen" | "gov"; setActiveView: (v: "citizen" | "gov") => void }) {
+function Header() {
   return (
-    <header className="h-14 bg-card border-b border-border flex items-center px-4 gap-4 shrink-0 shadow-sm z-10">
-      <div className="flex items-center gap-2.5 shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" fillOpacity="0.9" />
-            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
-        <div>
-          <div className="text-xs font-bold leading-none text-foreground" style={{ fontFamily: FONT }}>Balikpapan</div>
-          <div className="text-xs text-primary font-semibold leading-tight" style={{ fontFamily: FONT }}>Smart City</div>
-        </div>
+    <header className="relative h-16 bg-white border-b border-slate-200 flex items-center px-8 shrink-0 shadow-sm z-10">
+      <div className="text-xl font-bold tracking-tight text-slate-900 shrink-0 z-10" style={{ fontFamily: FONT }}>
+        Balikpapan Smart City
       </div>
-      <nav className="hidden lg:flex items-center gap-1 ml-2">
+
+      <nav className="hidden lg:flex items-center gap-5 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         {navLinks.map((link) => (
-          <button key={link} className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${link === "Real-Time BOR" ? "bg-accent text-primary" : "text-muted-foreground hover:text-foreground hover:bg-accent"}`} style={{ fontFamily: FONT }}>{link}</button>
+          <button
+            key={link.label}
+            className={`flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              link.active ? "bg-blue-50 text-blue-600" : "text-slate-900 hover:text-blue-600"
+            }`}
+            style={{ fontFamily: FONT }}
+          >
+            {link.label}
+            {link.dropdown && <ChevronDown size={13} strokeWidth={2.5} />}
+          </button>
         ))}
       </nav>
-      <div className="ml-auto flex items-center gap-2">
-        <div className="flex items-center bg-muted rounded-lg p-0.5 gap-0.5">
-          <button onClick={() => setActiveView("citizen")} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all ${activeView === "citizen" ? "bg-card shadow-sm text-primary" : "text-muted-foreground hover:text-foreground"}`} style={{ fontFamily: FONT }}>
-            <Globe size={12} />Citizen
-          </button>
-          <button onClick={() => setActiveView("gov")} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all ${activeView === "gov" ? "bg-card shadow-sm text-primary" : "text-muted-foreground hover:text-foreground"}`} style={{ fontFamily: FONT }}>
-            <Lock size={12} />Gov View
-          </button>
-        </div>
-        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"><Search size={15} /></button>
-        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground transition-colors relative">
-          <Bell size={15} /><span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full" />
+
+      <div className="ml-auto flex items-center gap-3 z-10">
+        <button className="lg:hidden w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700">
+          <ChevronDown size={16} />
         </button>
-        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"><Settings size={15} /></button>
-        <button className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-semibold hover:bg-primary/90 transition-colors" style={{ fontFamily: FONT }}>
-          <LogIn size={13} />Login
+        <button className="px-5 py-2 rounded-md bg-blue-500 text-white text-sm font-semibold hover:bg-blue-600 transition-colors shadow-sm" style={{ fontFamily: FONT }}>
+          Login
         </button>
       </div>
     </header>
   );
 }
 
-// â”€â”€â”€ Root App â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Root App ─────────────────────────────────────────────────────────────────
 export default function App() {
   const [activeView, setActiveView] = useState<"citizen" | "gov">("citizen");
   const [activeNav, setActiveNav] = useState("dashboard");
 
   return (
     <div className="h-screen flex flex-col overflow-hidden" style={{ fontFamily: FONT, backgroundColor: "var(--background)" }}>
-      <Header activeView={activeView} setActiveView={setActiveView} />
+      <Header />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar active={activeNav} setActive={setActiveNav} />
         <main className="flex-1 overflow-y-auto p-5">
@@ -1263,5 +1295,3 @@ export default function App() {
     </div>
   );
 }
-
-
